@@ -99,7 +99,7 @@ export default function Methodology() {
                                 className="glass-card rounded-2xl p-6 md:p-8 group cursor-default relative overflow-hidden"
                             >
                                 {/* Step number watermark */}
-                                <div className="absolute top-4 right-6 text-6xl md:text-7xl font-black text-white/[0.03] select-none pointer-events-none">
+                                <div className="absolute top-4 right-6 text-6xl md:text-7xl font-black text-text-primary opacity-[0.04] select-none pointer-events-none">
                                     {step.number}
                                 </div>
 

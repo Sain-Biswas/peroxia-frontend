@@ -34,6 +34,31 @@
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 }
 
+/* ── Light Mode ── */
+[data-theme="light"] {
+  --bg-primary: #f8f9fc;
+  --bg-secondary: #eef0f5;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0f2f7;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --accent: #2563eb;
+  --accent-light: #3b82f6;
+  --accent-glow: rgba(37, 99, 235, 0.2);
+  --accent-subtle: rgba(37, 99, 235, 0.06);
+
+  --violet: #7c3aed;
+  --violet-glow: rgba(124, 58, 237, 0.12);
+
+  --border: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(0, 0, 0, 0.15);
+  --border-accent: rgba(37, 99, 235, 0.3);
+}
+
 @theme inline {
   --color-bg-primary: var(--bg-primary);
   --color-bg-secondary: var(--bg-secondary);
@@ -75,6 +100,7 @@
     font-family: var(--font-sans);
     overflow-x: hidden;
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
@@ -188,14 +214,15 @@
   }
 
   .glass {
-    background: rgba(15, 15, 35, 0.7);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    background: var(--bg-primary);
+    opacity: 0.85;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     border: 1px solid var(--border);
   }
 
   .glass-card {
-    background: linear-gradient(135deg, rgba(18, 18, 42, 0.8), rgba(15, 15, 35, 0.6));
+    background: var(--bg-card);
     backdrop-filter: blur(12px);
     border: 1px solid var(--border);
     transition: all 0.3s ease;
@@ -203,7 +230,7 @@
 
   .glass-card:hover {
     border-color: var(--border-hover);
-    background: linear-gradient(135deg, rgba(26, 26, 58, 0.8), rgba(18, 18, 42, 0.6));
+    background: var(--bg-card-hover);
   }
 
   .glow-border {

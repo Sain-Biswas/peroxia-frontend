@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Zap } from "lucide-react";
+import { Menu, X, Zap, Sun, Moon } from "lucide-react";
+import { useTheme } from "./ThemeProvider";
 
 const navLinks = [
     { label: "About", href: "#about" },
@@ -15,6 +16,7 @@ const navLinks = [
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const { theme, toggleTheme } = useTheme();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 40);
@@ -68,22 +70,56 @@ export default function Navbar() {
                         ))}
                     </div>
 
-                    {/* Desktop CTA */}
-                    <div className="hidden md:block">
+                    {/* Desktop: Theme Toggle + CTA */}
+                    <div className="hidden md:flex items-center gap-3">
+                        <button
+                            onClick={toggleTheme}
+                            className="p-2 rounded-full text-text-secondary hover:text-text-primary hover:bg-accent-subtle transition-all duration-300"
+                            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+                        >
+                            <AnimatePresence mode="wait" initial={false}>
+                                <motion.div
+                                    key={theme}
+                                    initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
+                                    animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                                    exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
+                                    transition={{ duration: 0.2 }}
+                                >
+                                    {theme === "dark" ? (
+                                        <Sun className="w-[18px] h-[18px]" />
+                                    ) : (
+                                        <Moon className="w-[18px] h-[18px]" />
+                                    )}
+                                </motion.div>
+                            </AnimatePresence>
+                        </button>
                         <a href="#contact" className="btn-primary text-sm">
                             <span>Get Started</span>
                         </a>
                     </div>
 
-                    {/* Mobile Toggle */}
-                    <button
-                        id="mobile-menu-toggle"
-                        onClick={() => setMobileOpen(!mobileOpen)}
-                        className="md:hidden p-2 text-text-primary"
-                        aria-label="Toggle menu"
-                    >
-                        {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-                    </button>
+                    {/* Mobile: Theme Toggle + Menu Toggle */}
+                    <div className="flex md:hidden items-center gap-2">
+                        <button
+                            onClick={toggleTheme}
+                            className="p-2 rounded-full text-text-secondary hover:text-text-primary transition-colors"
+                            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+                        >
+                            {theme === "dark" ? (
+                                <Sun className="w-5 h-5" />
+                            ) : (
+                                <Moon className="w-5 h-5" />
+                            )}
+                        </button>
+                        <button
+                            id="mobile-menu-toggle"
+                            onClick={() => setMobileOpen(!mobileOpen)}
+                            className="p-2 text-text-primary"
+                            aria-label="Toggle menu"
+                        >
+                            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                        </button>
+                    </div>
                 </div>
             </motion.nav>
 
@@ -128,3 +164,4 @@ export default function Navbar() {
         </>
     );
 }
+
