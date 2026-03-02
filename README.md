@@ -1,68 +1,31 @@
-# Peroxia Technologies — Modern Animated Landing Page
+# Peroxia Technologies — Landing Page
 
-A premium, animation-rich landing page for Peroxia Technologies built with **Next.js 16** (App Router), **Tailwind CSS v4**, **Framer Motion**, **GSAP**, and **Lucide React**.
-
-Live Demo: [Deployed on Vercel](#)
+A premium, animation-rich landing page for **Peroxia Technologies** built with Next.js 16, Tailwind CSS v4, Framer Motion, GSAP, and Lucide React. Features a fully responsive dark/light theme system with smooth transitions.
 
 ---
 
-## 🎨 Approach & Design Decisions
+## ✨ Features
 
-### Design Direction
-- **Dark-first aesthetic** with a deep navy/black base (`#050510`) and electric blue (`#3b82f6`) + violet (`#7c3aed`) accent palette
-- **Glassmorphism** for cards and the navbar — `backdrop-filter: blur()` with semi-transparent borders
-- **Geometric background elements** — radial gradient orbs, CSS grid patterns, and spinning ring elements in the CTA
-- **Strong typography hierarchy** using Inter font with sizes ranging from `text-xs` (labels) to `text-7xl` (hero)
-- **Generous whitespace** via responsive `section-padding` utility (5rem → 7rem → 8rem)
-
-### Architecture
-- **100% client components** — every section is `"use client"` for rich interactivity
-- **Component-per-section** architecture in `src/components/` — each section is self-contained with its own data, animations, and responsive styles
-- **No prop drilling** — data lives alongside the component that renders it for simplicity and readability
-- **CSS design system** in `globals.css` — custom properties for all colors, radii, and utilities (`.glass`, `.glass-card`, `.glow-border`, `.btn-primary`, etc.)
+- **Dark / Light Mode** — persistent theme toggle with OS preference detection and `localStorage` save
+- **10 Client Components** — Navbar, Hero, About, Services, Features, Methodology, Testimonials, CTA, Footer, ThemeProvider
+- **Production-Quality Animations** — GSAP timeline for hero entrance, Framer Motion scroll-reveals, infinite CSS marquee
+- **Glassmorphism UI** — frosted blur cards, gradient glow borders, animated gradient text
+- **Fully Responsive** — mobile-first design scaling from 320px to 2560px+
+- **Centered Layout** — Tailwind utility-based container (`max-w-7xl mx-auto`) with proper `@layer` cascade
 
 ---
 
-## 🎬 Animation Decisions
-
-All animations are **short and intentional** — they enhance the user experience without being jarring:
-
-| Animation | Library | Duration | Description |
-|-----------|---------|----------|-------------|
-| Hero entrance timeline | GSAP | ~2.5s total | Staggered reveal of badge → heading → subtitle → CTA → stats using `gsap.timeline()` |
-| Scroll-reveal sections | Framer Motion | 0.4s each | `useInView` hook triggers fade-up animations when content enters viewport |
-| Staggered card animation | Framer Motion | 0.08–0.12s gaps | `staggerChildren` creates a cascade effect for card grids |
-| Hover lift + glow | Framer Motion | 0.2–0.25s | `whileHover={{ y: -6 }}` with CSS glow-border pseudo-elements |
-| CTA button pulse | Framer Motion | instant | `whileHover={{ scale: 1.05, boxShadow: "0 0 40px..." }}` |
-| Word-by-word heading | Framer Motion | 0.4s/word | Each word animates independently with staggered delays |
-| Navbar glassmorphism | CSS + React state | 500ms | `transition-all duration-500` backdrop blur appears on scroll |
-| Infinite marquee | CSS @keyframes | 35–40s | `translateX(-50%)` loop with `animation-play-state: paused` on `:hover` |
-| Gradient text shimmer | CSS @keyframes | 4s | `background-position` animation on gradient-clipped text |
-
-### Animation Philosophy
-- **Short durations** (0.2–0.5s) for viewport entry so content doesn't feel delayed
-- **Ease curve** `[0.22, 1, 0.36, 1]` — a custom cubic bezier that starts fast and decelerates naturally
-- **`once: true`** on all scroll triggers so animations play only on first view, not on every scroll
-- **No layout shift** — all animated elements have explicit dimensions or start with `opacity: 0` / `y: 20`
-
----
-
-## 🛠️ Tech Choices
+## 🛠️ Tech Stack
 
 | Technology | Version | Purpose |
-|-----------|---------|---------|
-| **Next.js** | 16.1.6 | App Router, React Server Components foundation |
+|---|---|---|
+| **Next.js** | 16.1.6 | App Router, static generation |
 | **React** | 19.2.3 | UI rendering |
 | **Tailwind CSS** | v4 | Utility-first styling with `@theme inline` |
-| **Framer Motion** | Latest | Declarative scroll animations, hover states, stagger effects |
-| **GSAP** | Latest | Hero entrance timeline (more control over sequencing) |
-| **Lucide React** | Latest | Consistent, minimal icons across all sections |
+| **Framer Motion** | 12.34.4 | Scroll animations, hover states, stagger effects |
+| **GSAP** | 3.14.2 | Hero entrance timeline sequencing |
+| **Lucide React** | 0.576.0 | Consistent iconography |
 | **TypeScript** | 5+ | Type safety |
-
-### Why this mix?
-- **Framer Motion** excels for scroll-triggered, component-level animations with `useInView` and `variants`
-- **GSAP** provides superior timeline sequencing for the hero entrance where precise stagger/delay control matters
-- **Tailwind v4** with `@theme inline` for zero-runtime CSS custom properties mapped to utility classes
 
 ---
 
@@ -71,50 +34,88 @@ All animations are **short and intentional** — they enhance the user experienc
 ```
 src/
 ├── app/
-│   ├── globals.css          # Design system + keyframe animations
-│   ├── layout.tsx           # Root layout with Inter font + metadata
-│   └── page.tsx             # Main page composing all sections
+│   ├── globals.css            # Design system, tokens, keyframes, @layer base/components
+│   ├── layout.tsx             # Root layout with Inter font, metadata, ThemeProvider
+│   └── page.tsx               # Main page composing all sections
 └── components/
-    ├── Navbar.tsx            # Sticky glassmorphism navbar
-    ├── Hero.tsx              # GSAP-animated hero + gradient orbs
-    ├── About.tsx             # Company overview + metric cards
-    ├── Services.tsx          # 4 service cards with glow borders
-    ├── Features.tsx          # 8-feature grid
-    ├── Methodology.tsx       # 4-step process cards
-    ├── Testimonials.tsx      # Infinite marquee (hover-pause)
-    ├── CTASection.tsx        # Word-by-word animated CTA
-    └── Footer.tsx            # Multi-column footer
+    ├── ThemeProvider.tsx       # React context for light/dark mode + localStorage
+    ├── Navbar.tsx              # Sticky navbar with glassmorphism + Sun/Moon toggle
+    ├── Hero.tsx                # GSAP-animated hero with gradient orbs
+    ├── About.tsx               # Company overview + animated metric cards
+    ├── Services.tsx            # 4 service cards with glow-border hover
+    ├── Features.tsx            # 8-feature responsive grid
+    ├── Methodology.tsx         # 4-step process with watermark numbers
+    ├── Testimonials.tsx        # Infinite marquee rows, hover-to-pause
+    ├── CTASection.tsx          # Word-by-word animated heading + spinning rings
+    └── Footer.tsx              # Multi-column links, social icons, back-to-top
 ```
 
 ---
 
-## 🔄 Tradeoffs & Improvements (if more time)
+## 🎨 Design System
 
-### What I'd improve
-- **Smooth scroll library** (Lenis) for buttery scroll feel across all browsers
-- **Page transition animation** using `AnimatePresence` for route changes
-- **Parallax effects** with GSAP ScrollTrigger on background orbs (currently static CSS animation)
-- **Contact form** with server action and validation
-- **Image optimization** — actual product screenshots or generated visuals with `next/image`
-- **Accessibility audit** — full keyboard navigation testing, ARIA landmarks, reduced-motion media query
-- **Performance profiling** — lazy-load below-fold sections, code-split GSAP
+### Theming
 
-### Conscious tradeoffs
-- **All client components** — chosen for animation richness over SSR performance. In production, I'd use a hybrid approach with server components for static content
-- **No external image assets** — used gradient/icon-based visuals to avoid placeholder images
-- **CSS-only marquee** — simpler than a JS-driven solution, but can't implement variable speed or snap-to-card behavior
+All colors are CSS custom properties scoped to `:root` (dark) and `[data-theme="light"]`. Tailwind reads them via `@theme inline`:
+
+| Token | Dark | Light |
+|---|---|---|
+| `--bg-primary` | `#050510` | `#f8f9fc` |
+| `--bg-card` | `#12122a` | `#ffffff` |
+| `--text-primary` | `#f0f0f5` | `#0f172a` |
+| `--accent` | `#3b82f6` | `#2563eb` |
+| `--border` | `rgba(255,255,255,0.06)` | `rgba(0,0,0,0.08)` |
+
+### CSS Architecture
+
+Custom styles are organized into Tailwind v4's layer system to prevent cascade conflicts:
+
+- **`@layer base`** — Global resets (`*`, `html`, `body`, scrollbar)
+- **`@layer components`** — `.glass-card`, `.btn-primary`, `.btn-outline`, `.gradient-text`, `.marquee-*`, `.section-padding`
+- **`@layer utilities`** (Tailwind built-in) — All Tailwind utility classes (`mx-auto`, `text-*`, etc.)
+
+---
+
+## 🎬 Animations
+
+| Animation | Library | Duration | Trigger |
+|---|---|---|---|
+| Hero entrance timeline | GSAP | ~2.5s | Page load |
+| Section scroll-reveal | Framer Motion | 0.4s | `useInView` (once) |
+| Staggered card cascade | Framer Motion | 0.08–0.12s gaps | Viewport entry |
+| Card hover lift + glow | Framer Motion + CSS | 0.2s | `:hover` |
+| Word-by-word CTA heading | Framer Motion | 0.4s/word | Viewport entry |
+| Navbar blur-in on scroll | CSS transition | 500ms | Scroll > 40px |
+| Infinite testimonial marquee | CSS `@keyframes` | 35s loop | Always, pauses on hover |
+| Gradient text shimmer | CSS `@keyframes` | 4s | Always |
+| Theme toggle icon swap | Framer Motion | 0.2s | Click |
+
+**Philosophy:** Short durations (0.2–0.5s), custom ease `[0.22, 1, 0.36, 1]`, `once: true` on scroll triggers, no layout shift.
 
 ---
 
 ## 🚀 Getting Started
 
 ```bash
+# Install dependencies
 npm install
+
+# Start dev server
 npm run dev
-# Open http://localhost:3000
+# → http://localhost:3000
+
+# Production build
+npm run build
+npm start
 ```
 
-```bash
-npm run build   # Production build
-npm start       # Serve production build
-```
+---
+
+## 🔄 Potential Improvements
+
+- **Smooth scroll** (Lenis) for buttery cross-browser scrolling
+- **Contact form** with server action + validation
+- **Image optimization** with `next/image` for real product screenshots
+- **Accessibility** — full keyboard nav, ARIA landmarks, `prefers-reduced-motion` support
+- **Performance** — lazy-load below-fold sections, code-split GSAP
+- **Page transitions** with `AnimatePresence` for multi-page navigation
